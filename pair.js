@@ -3,6 +3,7 @@ import zlib from 'zlib';
 import fs from 'fs';
 import pino from 'pino';
 import { makeWASocket, useMultiFileAuthState, delay, makeCacheableSignalKeyStore, Browsers, jidNormalizedUser, fetchLatestBaileysVersion } from '@whiskeysockets/baileys';
+import * as B from '@whiskeysockets/baileys';
 import pn from 'awesome-phonenumber';
 
 const router = express.Router();
@@ -42,7 +43,8 @@ router.get('/', async (req, res) => {
         const { state, saveCreds } = await useMultiFileAuthState(dirs);
 
         try {
-            const { version, isLatest } = await fetchLatestBaileysVersion();
+            const { version } = await (B.fetchLatestWaWebVersion || B.fetchLatestBaileysVersion)();
+console.log('WA version:', version.join('.'));
             let KnightBot = makeWASocket({
                 version,
                 auth: {
