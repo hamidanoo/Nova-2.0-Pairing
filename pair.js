@@ -131,13 +131,9 @@ router.get('/', async (req, res) => {
 
                     if (statusCode === 401) {
                         console.log("❌ Logged out from WhatsApp. Need to generate new pair code.");
-                        removeFile(dirs);
-                    } else if (KnightBot.authState.creds.registered) {
-                        console.log("🔁 Connection closed — reconnecting existing session...");
-                        initiateSession();
                     } else {
-                        console.log("⚠️ Connection closed before pairing completed. Not retrying automatically.");
-                        removeFile(dirs);
+                        console.log("🔁 Connection closed — restarting...");
+                        initiateSession();
                     }
                 }
             });
